@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আর্নিং প্ল্যাটফর্ম - ইনভেস্টমেন্ট ওয়েবসাইট</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --secondary-color: #1e293b;
+            --accent-color: #3b82f6;
+            --bkash-color: #e2136e;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            padding-bottom: 70px; /* Space for bottom nav */
+        }
+
+        /* Utility Classes */
+        .page {
+            display: none;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Form Styling */
+        .auth-container {
+            background-color: var(--secondary-color);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            margin-top: 50px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--accent-color);
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #334155;
+            background-color: #0f172a;
+            color: white;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent-color);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .switch-text {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .switch-text span {
+            color: var(--accent-color);
+            cursor: pointer;
+        }
+
+        /* Dashboard & Plans */
+        .balance-card {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .plan-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .plan-card {
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* 5 Colorful Premium Plans */
+        .plan-1 { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+        .plan-2 { background: linear-gradient(135deg, #ec4899, #d946ef); }
+        .plan-3 { background: linear-gradient(135deg, #10b981, #059669); }
+        .plan-4 { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+        .plan-5 { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+
+        .plan-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .plan-btn:hover {
+            background-color: white;
+            color: black;
+        }
+
+        /* Referral Link Styling */
+        .ref-box {
+            background-color: var(--secondary-color);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px dashed var(--accent-color);
+        }
+
+        /* Footer Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--secondary-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #334155;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: var(--accent-color);
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 3px;
+        }
+
+        /* Alert Modal */
+        .notice {
+            background-color: #334155;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            border-left: 4px solid var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="signup-page" class="page active">
+        <div class="auth-container">
+            <h2>অ্যাকাউন্ট তৈরি করুন</h2>
+            <div class="input-group">
+                <label>ইউজার নেম</label>
+                <input type="text" id="signup-username" placeholder="আপনার নাম লিখুন">
+            </div>
+            <div class="input-group">
+                <label>মোবাইল নম্বর</label>
+                <input type="tel" id="signup-phone" placeholder="017XXXXXXXX">
+            </div>
+            <div class="input-group">
+                <label>পাসওয়ার্ড (৪ অক্ষর)</label>
+                <input type="password" id="signup-pass" maxlength="4" placeholder="XXXX">
+            </div>
+            <div class="input-group">
+                <label>কনফার্ম পাসওয়ার্ড</label>
+                <input type="password" id="signup-confirm-pass" maxlength="4" placeholder="XXXX">
+            </div>
+            <button class="btn" onclick="handleSignup()">রেজিস্ট্রেশন করুন</button>
+            <p class="switch-text">ইতিমধ্যে অ্যাকাউন্ট আছে? <span onclick="switchPage('login-page')">লগইন করুন</span></p>
+        </div>
+    </div>
+
+    <div id="login-page" class="page">
+        <div class="auth-container">
+            <h2>লগইন করুন</h2>
+            <div class="input-group">
+                <label>মোবাইল নম্বর</label>
+                <input type="tel" id="login-phone" placeholder="017XXXXXXXX">
+            </div>
+            <div class="input-group">
+                <label>পাসওয়ার্ড (৪ অক্ষর)</label>
+                <input type="password" id="login-pass" maxlength="4" placeholder="XXXX">
+            </div>
+            <button class="btn" onclick="handleLogin()">লগইন</button>
+            <p class="switch-text">নতুন অ্যাকাউন্ট খুলবেন? <span onclick="switchPage('signup-page')">এখানে সাইনআপ করুন</span></p>
+        </div>
+    </div>
+
+    <div id="home-page" class="page">
+        <div class="balance-card">
+            <p>আপনার মোট ব্যালেন্স</p>
+            <h1 style="font-size: 36px; margin: 10px 0;"><span id="user-balance">40</span> ৳</h1>
+            <p style="font-size: 14px; opacity: 0.8;">সাইনআপ বোনাস ৪০ টাকা যুক্ত হয়েছে!</p>
+        </div>
+
+        <div class="notice">
+            <strong>টাকা পাঠানোর নিয়ম:</strong> যেকোনো প্ল্যান একটিভ করতে প্রথমে <strong>01625668192</strong> এই নম্বরে টাকা পাঠিয়ে নিচের প্ল্যান বাটনে ক্লিক করুন।
+        </div>
+
+        <h3>ইনভেস্টমেন্ট প্ল্যানসমূহ (দৈনিক ৩% লাভ)</h3>
+        <br>
+        <div class="plan-grid">
+            <div class="plan-card plan-1">
+                <div>
+                    <p>প্ল্যান ১</p>
+                    <p>মূল্য: ৫০ ৳</p>
+                </div>
+                <button class="plan-btn" onclick="buyPlan(50, 1.5)">একটিভ করুন</button>
+            </div>
+            <div class="plan-card plan-2">
+                <div>
+                    <p>প্ল্যান ২</p>
+                    <p>মূল্য: ১০০ ৳</p>
+                </div>
+                <button class="plan-btn" onclick="buyPlan(100, 3)">একটিভ করুন</button>
+            </div>
+            <div class="plan-card plan-3">
+                <div>
+                    <p>প্ল্যান ৩</p>
+                    <p>মূল্য: ১৫০ ৳</p>
+                </div>
+                <button class="plan-btn" onclick="buyPlan(150, 4.5)">একটিভ করুন</button>
+            </div>
+            <div class="plan-card plan-4">
+                <div>
+                    <p>প্ল্যান ৪</p>
+                    <p>মূল্য: ২০০ ৳</p>
+                </div>
+                <button class="plan-btn" onclick="buyPlan(200, 6)">একটিভ করুন</button>
+            </div>
+            <div class="plan-card plan-5">
+                <div>
+                    <p>প্ল্যান ৫</p>
+                    <p>মূল্য: ৩০০ ৳</p>
+                </div>
+                <button class="plan-btn" onclick="buyPlan(300, 9)">একটিভ করুন</button>
+            </div>
+        </div>
+
+        <div class="ref-box">
+            <p style="color: var(--accent-color); font-weight: bold; margin-bottom: 5px;">আপনার রেফারেল লিংক (১% কমিশন):</p>
+            <p id="ref-link" style="font-size: 13px; word-break: break-all; color: var(--text-muted);"></p>
+        </div>
+    </div>
+
+    <div id="withdraw-page" class="page">
+        <div class="auth-container" style="margin-top: 20px;">
+            <h2>বিকাশ উইথড্র ফরম</h2>
+            <div class="notice" style="background-color: #e2136e22; border-left-color: var(--bkash-color);">
+                আপনার প্ল্যানের দৈনিক ৩% প্রফিট জমা হলে, প্ল্যানের সমপরিমাণ টাকা হওয়া সাপেক্ষে উইথড্র দিতে পারবেন।
+            </div>
+            <div class="input-group">
+                <label>আপনার বিকাশ পার্সোনাল নম্বর</label>
+                <input type="tel" id="withdraw-phone" placeholder="01XXXXXXXXX">
+            </div>
+            <div class="input-group">
+                <label>উইথড্র পরিমাণ (টাকা)</label>
+                <input type="number" id="withdraw-amount" placeholder="পরিমাণ লিখুন">
+            </div>
+            <button class="btn" style="background-color: var(--bkash-color);" onclick="handleWithdraw()">উইথড্র রিকোয়েস্ট পাঠান</button>
+        </div>
+    </div>
+
+
+    <div class="bottom-nav" id="main-nav" style="display: none;">
+        <div class="nav-item active" id="nav-home" onclick="navigateTo('home-page')">
+            <i class="fa-solid fa-house"></i>
+            <span>হোম</span>
+        </div>
+        <div class="nav-item" id="nav-withdraw" onclick="navigateTo('withdraw-page')">
+            <i class="fa-solid fa-wallet"></i>
+            <span>উইথড্র</span>
+        </div>
+        <a href="https://t.me/madhobRoy90" target="_blank" class="nav-item" style="color: #0088cc;">
+            <i class="fa-brands fa-telegram"></i>
+            <span>সাপোর্ট</span>
+        </a>
+    </div>
+
+    <script>
+        // গ্লোবাল ডাটা স্টোর (লোকাল ব্রাউজারে সেভ থাকবে)
+        let userData = {
+            username: "",
+            phone: "",
+            balance: 40, // ৪্টাকা সাইনআপ বোনাস
+            activePlanCost: 0
+        };
+
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function navigateTo(pageId) {
+            switchPage(pageId);
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            if(pageId === 'home-page') document.getElementById('nav-home').classList.add('active');
+            if(pageId === 'withdraw-page') document.getElementById('nav-withdraw').classList.add('active');
+        }
+
+        // সাইনআপ হ্যান্ডলার
+        function handleSignup() {
+            const username = document.getElementById('signup-username').value;
+            const phone = document.getElementById('signup-phone').value;
+            const pass = document.getElementById('signup-pass').value;
+            const confirmPass = document.getElementById('signup-confirm-pass').value;
+
+            if(!username || !phone || !pass || !confirmPass) {
+                alert("দয়া করে সব তথ্য পূরণ করুন!");
+                return;
+            }
+            if(pass.length !== 4) {
+                alert("পাসওয়ার্ড অবশ্যই ৪ অক্ষরের হতে হবে!");
+                return;
+            }
+            if(pass !== confirmPass) {
+                alert("পাসওয়ার্ড দুটি মিলেনি!");
+                return;
+            }
+
+            // ডাটা সেভ
+            userData.username = username;
+            userData.phone = phone;
+            
+            // র্যান্ডম রেফার লিংক তৈরি
+            const randomId = Math.floor(1000 + Math.random() * 9000);
+            const generatedRef = window.location.origin + window.location.pathname + "?ref=" + randomId;
+            
+            document.getElementById('ref-link').innerText = generatedRef;
+            document.getElementById('user-balance').innerText = userData.balance;
+
+            alert("অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে! আপনি ৪০ টাকা বোনাস পেয়েছেন।");
+            
+            // ড্যাশবোর্ডে নিয়ে যাওয়া
+            document.getElementById('main-nav').style.display = 'flex';
+            navigateTo('home-page');
+        }
+
+        // লগইন হ্যান্ডলার
+        function handleLogin() {
+            const phone = document.getElementById('login-phone').value;
+            const pass = document.getElementById('login-pass').value;
+
+            if(!phone || !pass) {
+                alert("নম্বর এবং পাসওয়ার্ড দিন!");
+                return;
+            }
+            if(pass.length !== 4) {
+                alert("পাসওয়ার্ড ৪ অক্ষরের হতে হবে!");
+                return;
+            }
+
+            // ডেমো লগইন সাকসেস (যেহেতু ডাটাবেজ নেই, সরাসরি লগইন করাবে)
+            userData.phone = phone;
+            document.getElementById('main-nav').style.display = 'flex';
+            navigateTo('home-page');
+        }
+
+        // প্ল্যান কেনার লজিক
+        function buyPlan(cost, dailyProfit) {
+            const confirmBuy = confirm(`আপনি কি ${cost} টাকার প্ল্যানটি একটিভ করতে চান? নিশ্চিত করার আগে অবশ্যই 01625668192 নম্বরে টাকা পাঠিয়েছেন তো?`);
+            if(confirmBuy) {
+                userData.activePlanCost = cost;
+                alert(`${cost} টাকার প্ল্যান রিকোয়েস্ট পাঠানো হয়েছে। অ্যাডমিন ভেরিফাই করে কিছুক্ষণের মধ্যে একটিভ করে দেবে। প্রতিদিন ৩% প্রফিট যোগ হবে।`);
+            }
+        }
+
+        // উইথড্র লজিক
+        function handleWithdraw() {
+            const bkashNum = document.getElementById('withdraw-phone').value;
+            const amount = parseFloat(document.getElementById('withdraw-amount').value);
+
+            if(!bkashNum || !amount) {
+                alert("বিকাশ নম্বর এবং উইথড্র পরিমাণ সঠিকভাবে দিন!");
+                return;
+            }
+
+            if(userData.activePlanCost === 0) {
+                alert("উইথড্র করতে হলে আপনার নূন্যতম একটি প্ল্যান একটিভ থাকতে হবে!");
+                return;
+            }
+
+            // কন্ডিশন: প্ল্যান অনুযায়ী সমপরিমাণ টাকা হলে তুলতে পারবে
+            if(amount < userData.activePlanCost) {
+                alert(`আপনার প্ল্যানের নিয়ম অনুযায়ী আপনি সর্বনিম্ন ${userData.activePlanCost} টাকা উইথড্র করতে পারবেন।`);
+                return;
+            }
+
+            if(amount > userData.balance) {
+                alert("আপনার অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স নেই!");
+                return;
+            }
+
+            // ব্যালেন্স বিয়োগ করা
+            userData.balance -= amount;
+            document.getElementById('user-balance').innerText = userData.balance;
+            alert(`আপনার ${amount} টাকা উইথড্র রিকোয়েস্ট সফল হয়েছে। কিছুক্ষণের মধ্যে আপনার বিকাশ নম্বর ${bkashNum}-এ টাকা পৌঁছে যাবে।`);
+        }
+    </script>
+</body>
+</html>
